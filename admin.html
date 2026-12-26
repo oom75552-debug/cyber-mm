@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - ဆိုက်ဘာလုံခြုံရေး မြန်မာ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00d4ff">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">🛡️ ဆိုက်ဘာလုံခြုံရေး</div>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="menu.html">မီနူး</a></li>
+      <li><a href="lessons.html">သင်ခန်းစာများ</a></li>
+      <li><a href="training.html">လေ့ကျင့်ရန်</a></li>
+      <li><a href="examples.html">ဥပမာများ</a></li>
+      <li><a href="usage.html">အသုံးပြုနည်း</a></li>
+      <li><a href="about.html">အကြောင်း</a></li>
+      <li><a href="admin.html" class="active">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- LOGIN -->
+    <div class="admin-login" id="loginBox">
+      <h2>🔐 Admin ဝင်ရောက်ရန်</h2>
+      <div class="form-group">
+        <label>အသုံးပြုသူအမည်</label>
+        <input type="text" id="adminUser" placeholder="admin">
+      </div>
+      <div class="form-group">
+        <label>စကားဝှက်</label>
+        <input type="password" id="adminPass" placeholder="••••••••">
+      </div>
+      <button class="btn" onclick="adminLogin()">ဝင်ရောက်ရန်</button>
+      <p style="color:#94a3b8;font-size:12px;margin-top:16px;">Demo: admin / admin123</p>
+    </div>
+
+    <!-- PANEL -->
+    <div class="admin-panel" id="adminPanel">
+      <h1 class="page-title">Admin ထိန်းချုပ်ခန်း</h1>
+      <p class="page-subtitle">ဝက်ဘ်ဆိုက် စီမံခန့်ခွဲမှု</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num">20</div>
+          <div class="label">သင်ခန်းစာများ</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">10</div>
+          <div class="label">မေးခွန်းများ</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">6</div>
+          <div class="label">ဥပမာများ</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">6</div>
+          <div class="label">စာမျက်နှာများ</div>
+        </div>
+      </div>
+
+      <div class="training-card">
+        <h3>➕ သင်ခန်းစာအသစ်ထည့်ရန်</h3>
+        <div class="form-group">
+          <label>သင်ခန်းစာခေါင်းစဉ်</label>
+          <input type="text" id="newTitle" placeholder="သင်ခန်းစာအမည်">
+        </div>
+        <div class="form-group">
+          <label>ခေါင်းစဉ်ခွဲ</label>
+          <input type="text" id="newSubtitle" placeholder="ခေါင်းစဉ်ခွဲ">
+        </div>
+        <div class="form-group">
+          <label>အကြောင်းအရာ</label>
+          <textarea id="newContent" rows="5" placeholder="သင်ခန်းစာအကြောင်းအရာ..."></textarea>
+        </div>
+        <button class="btn btn-success" onclick="addLesson()">ထည့်ရန်</button>
+        <div id="addMsg" style="margin-top:12px;color:#2ed573;font-size:14px;"></div>
+      </div>
+
+      <div class="training-card">
+        <h3>📋 သင်ခန်းစာစာရင်းကို ကြည့်ရန်</h3>
+        <div id="adminLessonList"></div>
+      </div>
+
+      <button class="btn btn-danger" onclick="adminLogout()">ထွက်ရန်</button>
+    </div>
+  </div>
+
+  <footer>© 2024 ဆိုက်ဘာလုံခြုံရေး မြန်မာ</footer>
+
+  <script>
+    function adminLogin() {
+      const u = document.getElementById('adminUser').value;
+      const p = document.getElementById('adminPass').value;
+      if (u === 'admin' && p === 'admin123') {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('adminPanel').classList.add('show');
+        renderAdminLessons();
+      } else {
+        alert('အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက် မှားနေသည်');
+      }
+    }
+
+    function adminLogout() {
+      document.getElementById('loginBox').style.display = 'block';
+      document.getElementById('adminPanel').classList.remove('show');
+      document.getElementById('adminUser').value = '';
+      document.getElementById('adminPass').value = '';
+    }
+ function addLesson() {
+      const title = document.getElementById('newTitle').value.trim();
+      const subtitle = document.getElementById('newSubtitle').value.trim();
+      const content = document.getElementById('newContent').value.trim();
+      const msg = document.getElementById('addMsg');
+
+      if (!title || !content) {
+        msg.style.color = '#ff4757';
+        msg.textContent = '⚠️ ခေါင်းစဉ်နှင့် အကြောင်းအရာ ဖြည့်ပါ။';
+        return;
+      }
+      msg.style.color = '#2ed573';
+      msg.textContent = `✅ "${title}" ကို အောင်မြင်စွာထည့်ပြီးပါသည် (Demo - localStorage)`;
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newSubtitle').value = '';
+      document.getElementById('newContent').value = '';
+    }
+
+    function renderAdminLessons() {
+      if (typeof lessons === 'undefined') {
+        document.getElementById('adminLessonList').innerHTML = '<p style="color:#94a3b8;">lessons data မတွေ့ပါ</p>';
+        return;
+      }
+      let html = '<ul style="margin-left:20px;color:#e2e8f0;line-height:2;">';
+      lessons.forEach(l => {
+        html += <li><strong>${l.id}.</strong> ${l.title}</li>;
+      });
+      html += '</ul>';
+      document.getElementById('adminLessonList').innerHTML = html;
+    }
+  </script>
+  <script src="js/data.js"></script>
+</body>
+</html>

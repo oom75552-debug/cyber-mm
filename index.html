@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ဆိုက်ဘာလုံခြုံရေး မြန်မာ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00d4ff">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+  }
+</script>
+</head>
+<body>
+  <div class="loader-screen" id="loader">
+    <div class="shield">🛡️</div>
+    <h1>ဆိုက်ဘာလုံခြုံရေး မြန်မာ</h1>
+    <p>သင့်ကို လုံခြုံအောင် ကာကွယ်ပေးမည်...</p>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById('loader').style.opacity = '0';
+      setTimeout(() => {
+        window.location.href = 'menu.html';
+      }, 600);
+    }, 2800);
+  </script>
+</body>
+</html>

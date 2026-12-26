@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>သင်ခန်းစာများ - ဆိုက်ဘာလုံခြုံရေး မြန်မာ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00d4ff">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">🛡️ ဆိုက်ဘာလုံခြုံရေး</div>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="menu.html">မီနူး</a></li>
+      <li><a href="lessons.html" class="active">သင်ခန်းစာများ</a></li>
+      <li><a href="training.html">လေ့ကျင့်ရန်</a></li>
+      <li><a href="examples.html">ဥပမာများ</a></li>
+      <li><a href="usage.html">အသုံးပြုနည်း</a></li>
+      <li><a href="about.html">အကြောင်း</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div id="lessonListView">
+      <h1 class="page-title">သင်ခန်းစာများ (၁ - ၂၀)</h1>
+      <p class="page-subtitle">သင်ခန်းစာကို ရွေးချယ်ပြီး လေ့လာပါ</p>
+      <div class="lesson-list" id="lessonList"></div>
+    </div>
+
+    <div id="lessonDetailView" style="display:none;">
+      <a href="#" class="back-btn" onclick="showList();return false;">← သင်ခန်းစာစာရင်းသို့ ပြန်သွားရန်</a>
+      <div class="lesson-detail" id="lessonDetail"></div>
+    </div>
+  </div>
+
+  <footer>© 2024 ဆိုက်ဘာလုံခြုံရေး မြန်မာ</footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    const listEl = document.getElementById('lessonList');
+
+    lessons.forEach(l => {
+      const item = document.createElement('a');
+      item.href = '#';
+      item.className = 'lesson-item';
+      item.innerHTML = `
+        <div class="num">${l.id}</div>
+        <div class="info">
+          <h4>${l.title}</h4>
+          <span>${l.subtitle}</span>
+        </div>
+        <div class="arrow">→</div>`
+      ;
+      item.onclick = (e) => { e.preventDefault(); showLesson(l.id); };
+      listEl.appendChild(item);
+    });
+
+    function showLesson(id) {
+      const l = lessons.find(x => x.id === id);
+      document.getElementById('lessonListView').style.display = 'none';
+      document.getElementById('lessonDetailView').style.display = 'block';
+      document.getElementById('lessonDetail').innerHTML = `
+        <h2>${l.id}. ${l.title}</h2>
+        <p style="color:#94a3b8;margin-bottom:16px;font-size:13px;">${l.subtitle}</p>
+        <div class="content">${l.content}</div>`
+      ;
+      window.scrollTo(0, 0);
+    }
+
+    function showList() {
+      document.getElementById('lessonListView').style.display = 'block';
+      document.getElementById('lessonDetailView').style.display = 'none';
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>

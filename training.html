@@ -1,0 +1,107 @@
+ <!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>လေ့ကျင့်ရန် - ဆိုက်ဘာလုံခြုံရေး မြန်မာ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00d4ff">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">🛡️ ဆိုက်ဘာလုံခြုံရေး</div>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="menu.html">မီနူး</a></li>
+      <li><a href="lessons.html">သင်ခန်းစာများ</a></li>
+      <li><a href="training.html" class="active">လေ့ကျင့်ရန်</a></li>
+      <li><a href="examples.html">ဥပမာများ</a></li>
+      <li><a href="usage.html">အသုံးပြုနည်း</a></li>
+      <li><a href="about.html">အကြောင်း</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">ဆိုက်ဘာလုံခြုံရေး လေ့ကျင့်ရန်</h1>
+    <p class="page-subtitle">မေးခွန်းများဖြင့် သင့်ဗဟုသုတကို စမ်းသပ်ပါ</p>
+
+    <div class="training-card">
+      <h3>📝 မေးခွန်းလေ့ကျင့်ခန်း (၁၀ ပုဒ်)</h3>
+      <p>အောက်ပါမေးခွန်းများကို ဖြေဆိုပြီး ရမှတ်ကို ကြည့်ပါ။</p>
+
+      <div id="quizContainer"></div>
+
+      <button class="btn" onclick="submitQuiz()">အဖြေတင်ရန်</button>
+      <div class="result-box" id="quizResult"></div>
+    </div>
+
+    <div class="training-card">
+      <h3>🔐 လက်တွေ့လေ့ကျင့်ခန်း</h3>
+      <p>အောက်ပါလုပ်ဆောင်ချက်များကို လက်တွေ့စမ်းသပ်ပါ -</p>
+      <ul style="margin-left:24px;color:#e2e8f0;line-height:2;">
+        <li>သင့်စကားဝှက်ခိုင်မာမှုကို စစ်ဆေးပါ</li>
+        <li>သင့်အကောင့်များတွင် 2FA ဖွင့်ပါ</li>
+        <li>အရေးကြီးဖိုင်များကို Backup လုပ်ပါ</li>
+        <li>သင့် Browser ကို Update လုပ်ပါ</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>© 2024 ဆိုက်ဘာလုံခြုံရေး မြန်မာ</footer>
+
+  <script>
+    const quiz = [
+      { q: "စကားဝှက်တွင် အနည်းဆုံးစာလုံးဘယ်လောက်ထားသင့်သနည်း?", options: ["၆ လုံး", "၈ လုံး", "၁၂ လုံး", "၄ လုံး"], answer: 2 },
+      { q: "2FA ဆိုတာဘာလဲ?", options: ["နှစ်ဆင့်အတည်ပြုခြင်း", "နှစ်ခါပြောင်းခြင်း", "နှစ်ခုသုံးခြင်း", "နှစ်ကြိမ်စစ်ခြင်း"], answer: 0 },
+      { q: "Phishing တိုက်ခိုက်မှုသည် ဘယ်လိုနည်းဖြင့်ရောက်လာသနည်း?", options: ["ကွန်ပျူတာဖြင့်", "အီးမေးလ်ဖြင့်", "ဖုန်းဖြင့်", "အားလုံး"], answer: 3 },
+      { q: "Ransomware မှကာကွယ်ရန် အကောင်းဆုံးနည်းလမ်းက?", options: ["ရွေးနုတ်ကြေးပေးခြင်း", "Backup လုပ်ခြင်း", "ဖုန်းပိတ်ခြင်း", "ဘာမှမလုပ်ခြင်း"], answer: 1 },
+      { q: "အများသုံး Wi-Fi တွင် ဘာလုပ်သင့်သနည်း?", options: ["VPN သုံးခြင်း", "ဘဏ်အကောင့်ဝင်ခြင်း", "ကုဒ်မပါဘဲဝင်ခြင်း", "ဘာမှမလုပ်ခြင်း"], answer: 0 },
+      { q: "HTTPS ၏ အဓိကအကျိုးကျေးဇူးက?", options: ["မြန်သည်", "လုံခြုံသည်", "အခမဲ့ဖြစ်သည်", "အရောင်ရှိသည်"], answer: 1 },
+      { q: "Malware တွင် မပါဝင်သောအရာက?", options: ["Virus", "Worm", "Trojan", "Backup"], answer: 3 },
+      { q: "3-2-1 Backup စည်းမျဉ်းတွင် 3 ဆိုသည်မှာ?", options: ["ဖိုင်မိတ္တူ ၃ စောင်", "ဖိုင်အမျိုးအစား ၃ မျိုး", "စက်ပစ္စည်း ၃ ခု", "နေရာ ၃ ခု"], answer: 0 },
+      { q: "နှစ်စဉ် Software Update မလုပ်လျှင် ဘာဖြစ်နိုင်သနည်း?", options: ["မြန်လာသည်", "လုံခြုံမှုချို့ယွင်းနိုင်သည်", "ဘာမှမဖြစ်ပါ", "စျေးသက်သာသည်"], answer: 1 },
+      { q: "လိမ်လည်သူများက သင့်ထံမှ အချက်အလက်ရယူရန် သုံးသောနည်းလမ်းက?", options: ["Social Engineering", "Hardware Upgrade", "Cloud Storage", "Data Backup"], answer: 0 }
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+
+    quiz.forEach((item, i) => {
+      const div = document.createElement('div');
+      div.className = 'quiz-question';
+      div.innerHTML = `
+        <p><strong>မေးခွန်း ${i+1}:</strong> ${item.q}</p>
+        <div class="quiz-options">
+          ${item.options.map((opt, j) => `
+            <label>
+              <input type="radio" name="q${i}" value="${j}"> ${opt}
+            </label>
+          `).join('')}
+        </div>
+      `;
+      quizContainer.appendChild(div);
+    });
+ function submitQuiz() {
+      let score = 0;
+      quiz.forEach((item, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && parseInt(selected.value) === item.answer) score++;
+      });
+
+      const resultEl = document.getElementById('quizResult');
+      resultEl.classList.add('show');
+      if (score >= 7) {
+        resultEl.classList.remove('fail');
+        resultEl.classList.add('pass');
+        resultEl.textContent = `🎉 ကောင်းပါတယ်! သင်သည် ${quiz.length} ပုဒ်မှ ${score} ပုဒ် မှန်ကန်ခဲ့သည်။`;
+      } else {
+        resultEl.classList.remove('pass');
+        resultEl.classList.add('fail');
+        resultEl.textContent = `📖 သင်သည် ${quiz.length} ပုဒ်မှ ${score} ပုဒ် မှန်ကန်ခဲ့သည်။ သင်ခန်းစာများကို ပြန်လည်လေ့လာပါ။`;
+      }
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
+</body>
+</html>
